@@ -148,7 +148,8 @@ so rule 15 applies.
 
 **10. One feature or one fix per PR.**
 When a plan splits the work into slices, each slice is its own PR, merged
-in order. A PR whose title joins two changes with "and" is two PRs.
+in order. A PR whose title joins two changes with "and" is two PRs. Small
+related chores may share one PR.
 
 **11. The PR title follows the commit format.**
 `feat(api): add project archive`. Fill in the project's PR template when
