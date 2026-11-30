@@ -72,6 +72,9 @@ same change.
 | Web unit, page | `*.spec.ts(x)` next to the code | what a user sees and which request the web sends                 | the real api, a real browser  |
 | Browser        | the browser tests package       | what only a real browser decides                                 | validation, copy, error codes |
 
+Run one test file with `pnpm --filter <pkg> test -- <file>`, `<pkg>` the
+`name` in that package's `package.json`.
+
 ## The rules that actually matter
 
 **1. Every route gets the access and bad-id rows.**
