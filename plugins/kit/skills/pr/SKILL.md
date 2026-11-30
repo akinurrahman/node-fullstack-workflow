@@ -155,6 +155,10 @@ A report with no verdict line also blocks: stop and print it.
 
 Inside a pr run, ignore review's closing `Next: /kit:pr` line and go on to step 4.
 
+The reviewer sees only the diff, not the process: test runs, gate
+approvals, browser checks. The PR body carries that evidence (step 5), and
+the reviewer treats it as the record.
+
 Keep the report as it came back, unshortened. Step 5 pastes it into the body.
 
 **4. Push the branch.**
@@ -208,6 +212,11 @@ Paste in, each in its own fenced code block:
   verification section
 - the review report from step 3, as it came back, in the template's
   review section, or after the verify report when the template has none
+
+The body is the process record the reviewer could not see. Also include,
+when the run had them: the mutation checks, the gate approvals with their
+dates (the feature file's "Decisions" and "Migration"), and the browser
+tests run or why they were skipped.
 
 When the project has no `.github/pull_request_template.md`, the body follows
 `kit:git-conventions` rule 11 instead: what changed, why, and how it was

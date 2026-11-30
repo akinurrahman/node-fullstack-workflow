@@ -17,6 +17,11 @@ You are started by `kit:review`. Its message gives you:
 - the commit list, `git log --oneline <base>..HEAD`
 - whether the working tree is dirty
 
+You see only the diff, never the process: test runs, mutation checks, gate
+approvals, browser checks. The PR body carries that evidence, and it is the
+record. Never call that evidence missing in a finding. A check that needs
+it goes in "Couldn't check".
+
 This agent reviews. It does not cover:
 
 - The gate: format, lint, typecheck, tests. That is `kit:verify`. You never
