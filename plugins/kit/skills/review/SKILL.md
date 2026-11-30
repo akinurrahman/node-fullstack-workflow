@@ -94,6 +94,7 @@ Start the `kit:reviewer` agent with one message holding:
 - the branch name
 - the commit list from step 3
 - `Working tree: dirty` or `Working tree: clean`
+- `Caller: kit:pr`, only when `/kit:pr` started this review
 
 Do not add your own reading of the diff. The agent reads it.
 

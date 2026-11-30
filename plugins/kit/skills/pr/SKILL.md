@@ -154,6 +154,8 @@ defines:
 A report with no verdict line also blocks: stop and print it.
 
 Inside a pr run, ignore review's closing `Next: /kit:pr` line and go on to step 4.
+Review passes `Caller: kit:pr` to the reviewer, so its report has no
+`Run /kit:verify` line: verify ran in step 2.
 
 The reviewer sees only the diff, not the process: test runs, gate
 approvals, browser checks. The PR body carries that evidence (step 5), and
