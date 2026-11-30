@@ -148,10 +148,12 @@ so rule 15 applies.
 
 **10. One feature or one fix per PR.**
 When a plan splits the work into slices, each slice is its own PR, merged
-in order. A PR whose title joins two changes with "and" is two PRs.
+in order. A PR whose title joins two changes with "and" is two PRs. Small
+related chores may share one PR.
 
 **11. The PR title follows the commit format.**
-`feat(api): add project archive`. Fill in the project's PR template when
+`feat(api): add project archive`. No scope when the branch spans more than
+one app or package. Fill in the project's PR template when
 it has one (`.github/pull_request_template.md`). Without one, the
 description says what changed, why, and how it was verified, with the
 `kit:verify` report.
@@ -176,6 +178,9 @@ otherwise.
 **14. Never commit until the user says "commit". Never push unless told.**
 "Looks good" is not "commit". "Commit" is not "push". Approval for one
 commit does not carry to the next.
+Inside a kit skill, approving one of its gates (the plan, the migration
+SQL, a plan update) counts as "commit" for the commits that skill ties to
+that gate. Outside a skill, wait for "commit".
 
 **15. Never rewrite pushed history.**
 Never amend, rebase or force-push commits that are already pushed. The one

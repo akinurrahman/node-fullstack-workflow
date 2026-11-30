@@ -55,7 +55,7 @@ Each file holds the detail for one area. Read it before you start there.
 | `references/example-tests.md`      | build steps 6 and 10: the unit spec and the e2e spec wiring                         |
 | `references/errors.md`             | you throw an error, or change `common/errors` or the exception filter               |
 | `references/auth-guards.md`        | you decide who may call an endpoint, or touch a guard or `auth.decorators.ts`       |
-| `references/repositories.md`       | you write a repository method, a list query or a transaction                        |
+| `references/repositories.md`       | you write a repository method, a list query, a transaction or a bookkeeping write   |
 | `references/dtos.md`               | you add a DTO, a request or response schema, or document an endpoint                |
 | `references/module-wiring.md`      | you create a module, export a provider, or read config                              |
 | `references/prisma-models.md`      | you add a model, a field, an enum or a relation                                     |
@@ -286,6 +286,10 @@ tests, format) is `kit:verify`.
 11. A new model in its own `prisma/models/<domain>.prisma` with its migration;
     new env vars in `env.schema.ts` and `.env.example`
 12. No file created that the request did not need
+13. Bookkeeping writes (last login, counters) use a tagged `$executeRaw` in
+    the repository with a comment saying why, never a Prisma update or
+    `$executeRawUnsafe`; a count of `0` returns `null` for the service to
+    map, never a `findUniqueOrThrow` 404
 
 ## Import direction
 

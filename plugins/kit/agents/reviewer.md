@@ -16,6 +16,12 @@ You are started by `kit:review`. Its message gives you:
 - the branch name
 - the commit list, `git log --oneline <base>..HEAD`
 - whether the working tree is dirty
+- `Caller: kit:pr` when `/kit:pr` started the review
+
+You see only the diff, never the process: test runs, mutation checks, gate
+approvals, browser checks. The PR body carries that evidence, and it is the
+record. Never call that evidence missing in a finding. A check that needs
+it goes in "Couldn't check".
 
 This agent reviews. It does not cover:
 
@@ -65,7 +71,9 @@ hand. Get them from git:
 
 - `git grep -n -e "<text>" HEAD -- <path>` finds a line and prints its
   number.
-- `git grep -n -e "" HEAD -- <path>` prints the whole file, numbered.
+- `git grep -n -e "^" HEAD -- <path>` prints the whole file, numbered.
+  Never `-e ""`: Windows PowerShell 5.1 drops the empty argument, and git
+  then searches for `HEAD`.
 - The `+` side of a diff hunk header (`@@ -40,6 +41,13 @@`) gives the first
   line of the hunk in `HEAD`.
 
@@ -157,3 +165,7 @@ Nits alone do not block.
 Leave out a section that has nothing in it, except the verdict and the last
 line. With no findings, write `No findings.` in place of the findings
 section.
+
+With `Caller: kit:pr`, verify already ran in that run: drop the
+`Run /kit:verify` last line, and end the report at its last section. Keep
+it for every other run.

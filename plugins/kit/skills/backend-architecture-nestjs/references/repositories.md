@@ -74,3 +74,25 @@ locks and why a concurrent request waits (`lockActiveAdminIds` in users).
 A side effect on another table that must happen in the same statement goes in
 the write's options (`revokeSessions` on the users update), not in a second
 call from the service.
+
+## Bookkeeping writes
+
+A bookkeeping write (last login time, a counter) must not bump `updatedAt`,
+and `@updatedAt` fires on any Prisma update. Write it in the repository with
+a tagged `$executeRaw` template, never `$executeRawUnsafe`, with a comment
+saying why it is raw.
+
+`$executeRaw` returns the affected row count. Check it: `0` means the row
+is gone, and the repository returns `null` so the service throws its own
+domain error. Never let `findUniqueOrThrow` turn a missing row into a 404.
+When the caller needs the row, read it back with `findUniqueOrThrow` after
+the count check.
+
+```ts
+async recordLogin(id: string): Promise<User | null> {
+  // Raw SQL: a Prisma update would bump updated_at through @updatedAt.
+  const count = await this.prisma.$executeRaw`UPDATE users SET last_login_at = now() WHERE id = ${id}::uuid`;
+  if (count === 0) return null;
+  return this.prisma.user.findUniqueOrThrow({ where: { id } });
+}
+```

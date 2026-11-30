@@ -154,6 +154,12 @@ defines:
 A report with no verdict line also blocks: stop and print it.
 
 Inside a pr run, ignore review's closing `Next: /kit:pr` line and go on to step 4.
+Review passes `Caller: kit:pr` to the reviewer, so its report has no
+`Run /kit:verify` line: verify ran in step 2.
+
+The reviewer sees only the diff, not the process: test runs, gate
+approvals, browser checks. The PR body carries that evidence (step 5), and
+the reviewer treats it as the record.
 
 Keep the report as it came back, unshortened. Step 5 pastes it into the body.
 
@@ -174,7 +180,7 @@ The title follows `kit:git-conventions` rules 3 and 11:
 - The type is the branch prefix: `feat/project-archive` gives `feat`.
 - The scope is the package or area the change is in, by rule 2: `api`,
   `web`, `shared`, `browser`, `deps`, `ci`, `kit`. Leave it out when the
-  change spans the whole repo or has no single area.
+  branch spans more than one app or package, or the whole repo (rule 11).
 - The subject says the one change the branch carries, imperative,
   lowercase first word, no period, the whole title at most 72 characters.
 - No `"`, `$` or backtick in the title: step 6 passes it in double quotes,
@@ -208,6 +214,11 @@ Paste in, each in its own fenced code block:
   verification section
 - the review report from step 3, as it came back, in the template's
   review section, or after the verify report when the template has none
+
+The body is the process record the reviewer could not see. Also include,
+when the run had them: the mutation checks, the gate approvals with their
+dates (the feature file's "Decisions" and "Migration"), and the browser
+tests run or why they were skipped.
 
 When the project has no `.github/pull_request_template.md`, the body follows
 `kit:git-conventions` rule 11 instead: what changed, why, and how it was

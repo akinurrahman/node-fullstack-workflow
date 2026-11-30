@@ -60,9 +60,10 @@ settings the tests rely on.
 
 ## When to run them locally
 
-Before committing any change to auth, the session, the token refresh, the
-login page, routing guards or the app shell, in the api or the web. CI runs
-them on every PR either way; the local run catches it before review.
+Before committing any change a user sees or does (rule 12): a page, a
+form, auth, the session, the token refresh, the login page, routing guards
+or the app shell, in the api or the web. CI runs them on every PR either
+way; the local run catches it before review.
 
 ## Retries
 

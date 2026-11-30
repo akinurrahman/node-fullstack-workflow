@@ -86,10 +86,10 @@ A formatting failure in a file you changed is fixed with
 rewrites the whole repo, including files that are not yours.
 
 Whether step 6 runs is decided by the browser tests rule in
-`kit:testing-standards`. In short: the change touches auth, the session or
-the token refresh, a redirect around login, navigation, measured layout, or
-adds a page. When it does not, step 6 is "not run, not needed" with the
-reason.
+`kit:testing-standards`, rule 12. In short: it runs when the change touches
+something a user sees or does (a page, a form, login, navigation, layout).
+Skip it only when nothing user-facing changes, as "not run, not needed"
+with the reason in one line.
 
 ## The area checks
 
@@ -155,7 +155,7 @@ lint           fail, fixed
 typecheck      pass
 test           pass (--force, the first run replayed a stale cache)
 test:api:e2e   not run, DB down
-test:browser   not run, not needed (no auth, session, navigation, layout or new page)
+test:browser   not run, not needed (new column, the UI does not read it yet)
 Architecture checks (backend)   pass
 Contract checks                 pass
 Test checks                     fail

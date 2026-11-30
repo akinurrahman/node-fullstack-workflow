@@ -20,6 +20,10 @@ watch it fail.
 Break the code, never the test. A test that still passes is rewritten, then
 checked again.
 
+A break that changes no behaviour (an equivalent mutant) shows redundant
+code: remove it. Keep it only when it is a required guard, with a short
+comment saying why.
+
 ## Runs that do not count
 
 | Trap                               | Why                                           | Do                                     |

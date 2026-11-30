@@ -72,6 +72,9 @@ same change.
 | Web unit, page | `*.spec.ts(x)` next to the code | what a user sees and which request the web sends                 | the real api, a real browser  |
 | Browser        | the browser tests package       | what only a real browser decides                                 | validation, copy, error codes |
 
+Run one test file with `pnpm --filter <pkg> test -- <file>`, `<pkg>` the
+`name` in that package's `package.json`.
+
 ## The rules that actually matter
 
 **1. Every route gets the access and bad-id rows.**
@@ -186,6 +189,11 @@ is in the render check. A feature gets at most one flow test, for its main
 create or act path. Validation, copy and error mapping stay in web tests.
 Run the browser tests locally before changing auth, the session or the token
 refresh, in the api or the web. Detail in `references/browser-tests.md`.
+
+Running them is required when the change touches something a user sees or
+does: a page, a form, login, navigation. Skip only when nothing
+user-facing changes, e.g. a new column the UI does not read yet, and state
+why in one line.
 
 **13. Test data is unique, built per test, and never shared.**
 Each test creates what it needs through a factory with defaults and
