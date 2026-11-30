@@ -152,7 +152,8 @@ in order. A PR whose title joins two changes with "and" is two PRs. Small
 related chores may share one PR.
 
 **11. The PR title follows the commit format.**
-`feat(api): add project archive`. Fill in the project's PR template when
+`feat(api): add project archive`. No scope when the branch spans more than
+one app or package. Fill in the project's PR template when
 it has one (`.github/pull_request_template.md`). Without one, the
 description says what changed, why, and how it was verified, with the
 `kit:verify` report.

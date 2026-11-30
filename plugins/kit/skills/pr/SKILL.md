@@ -174,7 +174,7 @@ The title follows `kit:git-conventions` rules 3 and 11:
 - The type is the branch prefix: `feat/project-archive` gives `feat`.
 - The scope is the package or area the change is in, by rule 2: `api`,
   `web`, `shared`, `browser`, `deps`, `ci`, `kit`. Leave it out when the
-  change spans the whole repo or has no single area.
+  branch spans more than one app or package, or the whole repo (rule 11).
 - The subject says the one change the branch carries, imperative,
   lowercase first word, no period, the whole title at most 72 characters.
 - No `"`, `$` or backtick in the title: step 6 passes it in double quotes,
