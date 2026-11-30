@@ -65,7 +65,9 @@ hand. Get them from git:
 
 - `git grep -n -e "<text>" HEAD -- <path>` finds a line and prints its
   number.
-- `git grep -n -e "" HEAD -- <path>` prints the whole file, numbered.
+- `git grep -n -e "^" HEAD -- <path>` prints the whole file, numbered.
+  Never `-e ""`: Windows PowerShell 5.1 drops the empty argument, and git
+  then searches for `HEAD`.
 - The `+` side of a diff hunk header (`@@ -40,6 +41,13 @@`) gives the first
   line of the hunk in `HEAD`.
 
