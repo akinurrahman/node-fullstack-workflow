@@ -1,6 +1,6 @@
 ---
 name: feature
-description: Build one feature, or one slice of a bigger one, on a feat/<kebab-name> branch in a project built on the nestjs-react-monorepo-starter template - checks a clean tree on an up-to-date main, writes a brief and waits for the user to confirm it, creates the branch and a docs/features/<kebab-name>.md feature file from template.md, plans the phases (shared, database, api, web) with their test cases and stops at the plan gate, stops again at the migration SQL gate, then builds each phase tests first with one commit per phase, runs the kit:verify gate and marks the feature file done. Resumes from the first unchecked item in the feature file. Sends bug-shaped work to /kit:fix. Never pushes, never merges and never opens a PR. Run it as /kit:feature.
+description: Build one feature, or one slice of a bigger one, on a feat/<kebab-name> branch in a project built on the nestjs-react-monorepo-starter template - checks a clean tree on an up-to-date main, writes a brief and waits for the user to confirm it, creates the branch and a docs/features/<kebab-name>.md feature file from template.md, plans the phases (shared, database, api, web) with their test cases and stops at the plan gate, stops again at the migration SQL gate, then builds each phase tests first with one commit per reason (usually one per phase), runs the kit:verify gate and marks the feature file done. Resumes from the first unchecked item in the feature file. Sends bug-shaped work to /kit:fix. Never pushes, never merges and never opens a PR. Run it as /kit:feature.
 disable-model-invocation: true
 allowed-tools: Bash(git branch --show-current), Bash(git status *), Bash(git fetch origin), Bash(git rev-list *), Bash(git log *), PowerShell(git branch --show-current), PowerShell(git status *), PowerShell(git fetch origin), PowerShell(git rev-list *), PowerShell(git log *)
 ---
@@ -13,8 +13,8 @@ the same message or the next.
 
 Running `/kit:feature` and confirming the brief in step 1 is the user
 telling you to make the feature file commit in step 2. Approving the plan
-in step 3 is the user telling you to make every phase commit on this
-branch, and approving the migration SQL in step 4 covers the database
+in step 3 is the user telling you to make every commit of the phases on
+this branch, and approving the migration SQL in step 4 covers the database
 commit, as `kit:git-conventions` rule 14 requires. No extra stop per
 commit. It covers commits on this branch only: no push, no merge, no PR.
 
@@ -215,9 +215,10 @@ For each remaining phase, in plan order:
    user needs to do, e.g. start Postgres, then rerun `/kit:feature` to
    resume.
 5. Only after it passes, tick the phase's boxes in the feature file.
-6. Load `kit:git-conventions`. Stage the phase's files and the feature file
-   by path, and make one commit, `<type>(<scope>): <subject>`, scope by its
-   rule 2.
+6. Load `kit:git-conventions`. One commit per reason for change (its
+   rule 5), usually one per phase, `<type>(<scope>): <subject>`, scope by
+   its rule 2. Stage its files and the feature file by path. The boxes go
+   in the same commit as the work they tick, never a commit of their own.
 
 The approved tests are locked. Do not edit, loosen or skip one. If one now
 looks wrong, stop and ask.
