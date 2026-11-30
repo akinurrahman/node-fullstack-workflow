@@ -177,6 +177,9 @@ otherwise.
 **14. Never commit until the user says "commit". Never push unless told.**
 "Looks good" is not "commit". "Commit" is not "push". Approval for one
 commit does not carry to the next.
+Inside a kit skill, approving one of its gates (the plan, the migration
+SQL, a plan update) counts as "commit" for the commits that skill ties to
+that gate. Outside a skill, wait for "commit".
 
 **15. Never rewrite pushed history.**
 Never amend, rebase or force-push commits that are already pushed. The one
