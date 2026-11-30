@@ -187,6 +187,11 @@ create or act path. Validation, copy and error mapping stay in web tests.
 Run the browser tests locally before changing auth, the session or the token
 refresh, in the api or the web. Detail in `references/browser-tests.md`.
 
+Running them is required when the change touches something a user sees or
+does: a page, a form, login, navigation. Skip only when nothing
+user-facing changes, e.g. a new column the UI does not read yet, and state
+why in one line.
+
 **13. Test data is unique, built per test, and never shared.**
 Each test creates what it needs through a factory with defaults and
 overrides. Values with a unique index or a rate limit key (emails, names)
