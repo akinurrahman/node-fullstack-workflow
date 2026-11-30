@@ -119,6 +119,19 @@ git branch --show-current
 - Anything else, or empty output (a detached HEAD): stop with
   `Cannot start a feature: on <branch>, not main. Switch to main first.`
 
+Database check. When the feature likely touches the database (the
+request says so, or the brief has `DB change: likely`), run it before any
+edit: here when resuming, after the brief is confirmed when starting.
+
+1. `docker compose ps`: the `postgres` service must be running, or
+   healthy.
+2. `prisma migrate status`, through the template's migration procedure
+   (`CLAUDE.md` and the `prisma-cli` skill).
+
+Postgres down, drift, or a pending or failed migration: stop and report
+the output. Never reset the database, `prisma migrate reset` included,
+without the user's explicit consent.
+
 **1. Write the brief.**
 
 Ask only the questions whose answers change the scope. Then write:
@@ -141,7 +154,8 @@ Size check:
   one slice. The others go in its "Later" section.
 
 Stop with `Confirm the brief, or correct it.` Wait for the user's reply.
-Never go on in the same turn.
+Never go on in the same turn. After confirmation, with `DB change: likely`,
+run the step 0 database check before step 2.
 
 **2. Create the branch and the feature file.**
 
@@ -268,3 +282,4 @@ The last line is exactly `Run /kit:pr`. Do not run it yourself.
   item.
 - Never push. Never merge. Never run `/kit:pr` or open a PR.
 - Never force push, never commit on `main`, never touch `main`.
+- Never reset the database without the user's explicit consent.
