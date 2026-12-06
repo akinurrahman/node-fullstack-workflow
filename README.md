@@ -59,6 +59,7 @@ node-fullstack-workflow/
         plugin.json           # plugin manifest
       skills/                 # invokable as /kit:<skill>
         api-conventions/
+        apply-recipe/
         backend-architecture-nestjs/
         feature/
         fix/
@@ -72,7 +73,7 @@ node-fullstack-workflow/
       recipes/                # tool-agnostic recipes
 ```
 
-Each recipe is a folder under `plugins/kit/recipes/<name>/` with a `RECIPE.md` and a `reference/` folder next to it. Shared reference goes in `reference/shared/`. Web reference goes in `reference/web/`. Backend reference goes in `reference/api/<backend>/`.
+Each recipe is a folder under `plugins/kit/recipes/<name>/` with a `RECIPE.md` and a `reference/` folder next to it. Shared reference goes in `reference/shared/`. Web reference goes in `reference/web/`. Backend reference goes in `reference/api/<backend>/`. `RECIPE.md` follows `plugins/kit/skills/apply-recipe/template.md`. Apply a recipe to a project with `/kit:apply-recipe <name>`.
 
 ## Versioning
 
